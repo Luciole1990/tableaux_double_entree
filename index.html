@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableaux à Double Entrée - CAP AEPE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .cours-section {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .cours-section h2 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .cours-section h3 {
+            font-size: 1.2em;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .cours-section p {
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .cours-section ul {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .cours-section strong {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .tableau-exemple {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        table th {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        table td {
+            border: 2px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        table td:first-child {
+            background: #e7f3ff;
+            font-weight: bold;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            border-left: 5px solid #fa709a;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .sub-question {
+            margin-left: 30px;
+            margin-top: 10px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .tableau-container {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .answer-section {
+            margin-top: 15px;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .answer-box {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: border-color 0.3s;
+        }
+
+        .answer-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .icon {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        .btn-termine {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin-left: 10px;
+        }
+
+        .btn-termine:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-termine:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-pdf {
+            margin-top: 20px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(240, 147, 251, 0.6);
+        }
+
+        .btn-pdf:active {
+            transform: translateY(-1px);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .question-card {
+                page-break-inside: avoid;
+            }
+            .btn-termine, .btn-pdf {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Tableaux à Double Entrée</h1>
+            <p>CAP Accompagnant Éducatif Petite Enfance</p>
+        </header>
+
+        <div class="content">
+            <!-- COURS -->
+            <div class="cours-section">
+                <h2>💡 Cours : Qu'est-ce qu'un tableau à double entrée ?</h2>
+                <p>Un tableau à double entrée permet de classer des données selon deux critères :</p>
+                <ul>
+                    <li>Les <strong>lignes</strong> représentent un critère (ex : activité)</li>
+                    <li>Les <strong>colonnes</strong> représentent un autre critère (ex : âge)</li>
+                    <li>Chaque <strong>case</strong> contient la valeur correspondant à la combinaison des deux critères</li>
+                </ul>
+
+                <h3>Exemple concret</h3>
+                <div class="tableau-exemple">
+                    <table>
+                        <tr>
+                            <th>Activité / Âge</th>
+                            <th>2 ans</th>
+                            <th>3 ans</th>
+                            <th>4 ans</th>
+                        </tr>
+                        <tr>
+                            <td>Dessin</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>Pâte à modeler</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Jeux de construction</td>
+                            <td>2</td>
+                            <td>4</td>
+                            <td>3</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p><strong>Interprétation :</strong></p>
+                <ul>
+                    <li>4 enfants de 2 ans font du dessin</li>
+                    <li>5 enfants de 3 ans font de la pâte à modeler</li>
+                </ul>
+
+                <h3>Utilité en petite enfance</h3>
+                <ul>
+                    <li>Suivi des activités par âge</li>
+                    <li>Gestion du matériel par activité et tranche d'âge</li>
+                    <li>Analyse des préférences et statistiques</li>
+                </ul>
+            </div>
+
+            <!-- EXERCICES -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="icon">✏️</span>Exercices
+                </div>
+
+                <!-- EXERCICE 1 -->
+                <div class="question-card">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        <strong>Lecture simple</strong>
+                    </div>
+                    <div class="tableau-container">
+                        <table>
+                            <tr>
+                                <th>Activité / Âge</th>
+                                <th>2 ans</th>
+                                <th>3 ans</th>
+                                <th>4 ans</th>
+                            </tr>
+                            <tr>
+                                <td>Jeux libres</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>5</td>
+                            </tr>
+                            <tr>
+                                <td>Comptines</td>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>2</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="sub-question">Question 1 : Combien d'enfants de 3 ans font des comptines ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse :</label>
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">Question 2 : Combien d'enfants font des jeux libres en tout ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <!-- EXERCICE 2 -->
+                <div class="question-card">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        <strong>Totaux par ligne</strong>
+                    </div>
+                    <div class="question-text">Avec le tableau de l'exercice 1, calcule le total d'enfants par activité.</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale (Total Jeux libres et Total Comptines)">
+                    </div>
+                </div>
+
+                <!-- EXERCICE 3 -->
+                <div class="question-card">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        <strong>Totaux par colonne</strong>
+                    </div>
+                    <div class="question-text">Avec le tableau de l'exercice 1, calcule le total d'enfants par âge.</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale (Total 2 ans, 3 ans et 4 ans)">
+                    </div>
+                </div>
+
+                <!-- EXERCICE 4 -->
+                <div class="question-card">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        <strong>Analyse</strong>
+                    </div>
+                    <div class="tableau-container">
+                        <table>
+                            <tr>
+                                <th>Repas / Âge</th>
+                                <th>2 ans</th>
+                                <th>3 ans</th>
+                                <th>4 ans</th>
+                            </tr>
+                            <tr>
+                                <td>Purée</td>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td>Compote</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>5</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="sub-question">Question 1 : Quelle est l'alimentation préférée des 4 ans ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse :</label>
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">Question 2 : Combien d'enfants mangent de la compote en tout ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Mon raisonnement :</label>
+                        <textarea placeholder="Explique ta démarche ici..."></textarea>
+                        <input type="text" class="answer-box" placeholder="Réponse finale">
+                    </div>
+                </div>
+
+                <!-- EXERCICE 5 -->
+                <div class="question-card">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        <strong>Compléter un tableau</strong>
+                    </div>
+                    <div class="question-text">
+                        <strong>Informations :</strong><br>
+                        • 2 ans : 3 enfants aiment dessiner, 2 pâte à modeler<br>
+                        • 3 ans : 4 dessinent, 5 pâte à modeler<br>
+                        • 4 ans : 5 dessinent, 3 pâte à modeler
+                    </div>
+                    <div class="question-text">Complète le tableau ci-dessous avec ces informations :</div>
+                    <div class="tableau-container">
+                        <table>
+                            <tr>
+                                <th>Activité / Âge</th>
+                                <th>2 ans</th>
+                                <th>3 ans</th>
+                                <th>4 ans</th>
+                            </tr>
+                            <tr>
+                                <td>Dessin</td>
+                                <td>?</td>
+                                <td>?</td>
+                                <td>?</td>
+                            </tr>
+                            <tr>
+                                <td>Pâte à modeler</td>
+                                <td>?</td>
+                                <td>?</td>
+                                <td>?</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse (écris les valeurs pour chaque case) :</label>
+                        <textarea placeholder="Exemple : Dessin 2 ans = 3, Dessin 3 ans = 4, etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- EXERCICE 6 - EMPLOI DU TEMPS -->
+                <div class="question-card">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        <strong>Emploi du temps hebdomadaire</strong>
+                    </div>
+                    <div class="tableau-container">
+                        <table>
+                            <tr>
+                                <th>Horaire / Jour</th>
+                                <th>Lundi</th>
+                                <th>Mardi</th>
+                                <th>Mercredi</th>
+                                <th>Jeudi</th>
+                                <th>Vendredi</th>
+                            </tr>
+                            <tr>
+                                <td>9h - 10h</td>
+                                <td>Accueil</td>
+                                <td>Accueil</td>
+                                <td>Accueil</td>
+                                <td>Accueil</td>
+                                <td>Accueil</td>
+                            </tr>
+                            <tr>
+                                <td>10h - 11h</td>
+                                <td>Motricité</td>
+                                <td>Peinture</td>
+                                <td>Musique</td>
+                                <td>Motricité</td>
+                                <td>Jeux libres</td>
+                            </tr>
+                            <tr>
+                                <td>11h - 12h</td>
+                                <td>Repas</td>
+                                <td>Repas</td>
+                                <td>Repas</td>
+                                <td>Repas</td>
+                                <td>Repas</td>
+                            </tr>
+                            <tr>
+                                <td>14h - 15h</td>
+                                <td>Sieste</td>
+                                <td>Sieste</td>
+                                <td>Sortie parc</td>
+                                <td>Sieste</td>
+                                <td>Sieste</td>
+                            </tr>
+                            <tr>
+                                <td>15h - 16h</td>
+                                <td>Lecture</td>
+                                <td>Comptines</td>
+                                <td>Sortie parc</td>
+                                <td>Jeux de société</td>
+                                <td>Activité manuelle</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="sub-question">Question 1 : Quelle activité a lieu le mercredi à 14h ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse :</label>
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">Question 2 : Combien de fois dans la semaine y a-t-il de la motricité ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse :</label>
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">Question 3 : À quel moment de la journée les enfants mangent-ils ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse :</label>
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                    <div class="sub-question">Question 4 : Quels jours n'y a-t-il PAS de sieste ?</div>
+                    <div class="answer-section">
+                        <label class="answer-label">Ma réponse :</label>
+                        <input type="text" class="answer-box" placeholder="Réponse">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>💡 N'oublie pas : explique toujours ton raisonnement !</p>
+            <p>Bon courage ! 🌟</p>
+            <button onclick="window.print()" class="btn-pdf">📄 Télécharger en PDF</button>
+            <button onclick="window.location.href='https://luciole1990.github.io/tableaux_double_entree_correction'" class="btn-termine">Voir la correction ✓</button>
+        </footer>
+    </div>
+</body>
+</html>
